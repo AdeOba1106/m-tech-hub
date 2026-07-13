@@ -1,24 +1,22 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import Portfolio from './components/Portfolio'
-import WhyUs from './components/WhyUs'
-import Academy from './components/Academy'
-import Testimonials from './components/Testimonials'
-import Stats from './components/Stats'
-import CTA from './components/CTA'
-import Footer from './components/Footer'
-
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Services from "./components/Services";
+import Portfolio from "./components/Portfolio";
+import WhyUs from "./components/WhyUs";
+import Academy from "./components/Academy";
+import Testimonials from "./components/Testimonials";
+import Stats from "./components/Stats";
+import WorkWithUs from "./components/WorkWithUs"
+import CTA from "./components/CTA";
+import Footer from "./components/Footer";
 
 function Home({ darkMode }: { darkMode: boolean }) {
-
   return (
     <>
       <main>
-
         <Hero darkMode={darkMode} />
 
         <Stats darkMode={darkMode} />
@@ -32,91 +30,61 @@ function Home({ darkMode }: { darkMode: boolean }) {
         <Testimonials darkMode={darkMode} />
 
         <CTA darkMode={darkMode} />
-
       </main>
 
-
       <Footer darkMode={darkMode} />
-
     </>
-  )
+  );
 }
 
-
-
-
 export default function App() {
-
-  const [darkMode, setDarkMode] = useState(true)
-
+  const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
-
     if (darkMode) {
-
-      document.body.classList.remove('light')
-
+      document.body.classList.remove("light");
     } else {
-
-      document.body.classList.add('light')
-
+      document.body.classList.add("light");
     }
-
-  }, [darkMode])
-
-
+  }, [darkMode]);
 
   return (
-
     <BrowserRouter>
-
       <div
-        className={darkMode ? 'mesh-bg' : 'mesh-bg-light'}
+        className={darkMode ? "mesh-bg" : "mesh-bg-light"}
         style={{
-          minHeight:'100vh'
+          minHeight: "100vh",
         }}
       >
-
-
-        <Nav
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
-
-
+        <Nav darkMode={darkMode} setDarkMode={setDarkMode} />
 
         <Routes>
-
-
           <Route
             path="/"
-            element={
-              <Home darkMode={darkMode}/>
-            }
+            element={<Home darkMode={darkMode} />}
           />
-
-
 
           <Route
             path="/academy"
             element={
               <>
-                <Academy darkMode={darkMode}/>
-                <Footer darkMode={darkMode}/>
+                <Academy darkMode={darkMode} />
+                <Footer darkMode={darkMode} />
               </>
             }
           />
 
-
-
+          <Route
+            path="/work"
+            element={
+              <>
+                <WorkWithUs darkMode={darkMode} />
+                <Footer darkMode={darkMode} />
+              </>
+            }
+          />
         </Routes>
-
-
-
       </div>
-
-
     </BrowserRouter>
-
-  )
+  );
 }

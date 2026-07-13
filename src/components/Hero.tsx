@@ -137,17 +137,21 @@ export default function Hero({ darkMode }: Props) {
                 lg:justify-start
               "
             >
-              <button
-                className="
-                  w-full rounded-xl
-                  bg-[#8B5CF6]
-                  px-6 py-3.5
-                  text-white
-                  xs:w-auto
-                "
-              >
-                Work With Us →
-              </button>
+              <Link
+  to="/"
+  className="
+    block
+    w-full rounded-xl
+    bg-[#8B5CF6]
+    px-6 py-3.5
+    text-center
+    text-white
+    no-underline
+    xs:w-auto
+  "
+>
+  Work With Us →
+</Link>
 
               <a
                 href="https://www.behance.net/gallery/252334047/Marvelous-Portfolio?platform=direct"
