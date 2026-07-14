@@ -1,90 +1,107 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Portfolio from "./components/Portfolio";
-import WhyUs from "./components/WhyUs";
-import Academy from "./components/Academy";
-import Testimonials from "./components/Testimonials";
-import Stats from "./components/Stats";
+import { useState, useEffect } from "react"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { AuthProvider } from "./context/AuthContext"
+import Nav from "./components/Nav"
+import Hero from "./components/Hero"
+import Services from "./components/Services"
+import Portfolio from "./components/Portfolio"
+import WhyUs from "./components/WhyUs"
+import Academy from "./components/Academy"
+import Testimonials from "./components/Testimonials"
+import Stats from "./components/Stats"
+import CTA from "./components/CTA"
+import Footer from "./components/Footer"
 import WorkWithUs from "./components/WorkWithUs"
-import CTA from "./components/CTA";
-import Footer from "./components/Footer";
+import LoginPage from "./pages/LoginPage"
+import SignupPage from "./pages/SignupPage"
+import DashboardPage from "./pages/Dashboardpage"
 
-function Home({ darkMode }: { darkMode: boolean }) {
+
+function MainSite({
+  darkMode,
+  setDarkMode,
+}: {
+  darkMode: boolean
+  setDarkMode: (v: boolean) => void
+}) {
+  const [page, setPage] = useState<"home" | "work-with-us">("home")
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }, [page])
+
+  if (page === "work-with-us") {
+    return (
+      <div
+        className={darkMode ? "mesh-bg" : "mesh-bg-light"}
+        style={{ minHeight: "100vh" }}
+      >
+        <WorkWithUs darkMode={darkMode} onBack={() => setPage("home")} />
+      </div>
+    )
+  }
+
   return (
-    <>
+    <div
+      className={darkMode ? "mesh-bg" : "mesh-bg-light"}
+      style={{ minHeight: "100vh" }}
+    >
+      <Nav
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        onWorkWithUs={() => setPage("work-with-us")}
+      />
       <main>
-        <Hero darkMode={darkMode} />
-
+        <Hero
+          darkMode={darkMode}
+          onWorkWithUs={() => setPage("work-with-us")}
+        />
         <Stats darkMode={darkMode} />
-
         <Services darkMode={darkMode} />
-
         <Portfolio darkMode={darkMode} />
-
         <WhyUs darkMode={darkMode} />
-
+        <Academy darkMode={darkMode} />
         <Testimonials darkMode={darkMode} />
-
         <CTA darkMode={darkMode} />
       </main>
-
       <Footer darkMode={darkMode} />
-    </>
-  );
+    </div>
+  )
 }
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(true)
 
   useEffect(() => {
     if (darkMode) {
-      document.body.classList.remove("light");
+      document.body.classList.remove("light")
     } else {
-      document.body.classList.add("light");
+      document.body.classList.add("light")
     }
-  }, [darkMode]);
+  }, [darkMode])
 
   return (
-    <BrowserRouter>
-      <div
-        className={darkMode ? "mesh-bg" : "mesh-bg-light"}
-        style={{
-          minHeight: "100vh",
-        }}
-      >
-        <Nav darkMode={darkMode} setDarkMode={setDarkMode} />
-
+    <AuthProvider>
+      <BrowserRouter>
         <Routes>
+          
           <Route
             path="/"
-            element={<Home darkMode={darkMode} />}
+            element={<MainSite darkMode={darkMode} setDarkMode={setDarkMode} />}
           />
-
+          <Route path="/login" element={<LoginPage darkMode={darkMode} />} />
+          <Route path="/signup" element={<SignupPage darkMode={darkMode} />} />
           <Route
-            path="/academy"
+            path="/dashboard"
             element={
-              <>
-                <Academy darkMode={darkMode} />
-                <Footer darkMode={darkMode} />
-              </>
+              <DashboardPage darkMode={darkMode} setDarkMode={setDarkMode} />
             }
           />
-
-          <Route
-            path="/work"
-            element={
-              <>
-                <WorkWithUs darkMode={darkMode} />
-                <Footer darkMode={darkMode} />
-              </>
-            }
-          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+       
         </Routes>
-      </div>
-    </BrowserRouter>
-  );
+
+      </BrowserRouter>
+    </AuthProvider>
+  )
 }

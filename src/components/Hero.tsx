@@ -138,7 +138,7 @@ export default function Hero({ darkMode }: Props) {
               "
             >
               <Link
-  to="/"
+  to="/work"
   className="
     block
     w-full rounded-xl

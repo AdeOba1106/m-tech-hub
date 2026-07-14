@@ -1,370 +1,374 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-
+import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 
 interface Props {
-  darkMode: boolean;
-  setDarkMode: (value: boolean) => void;
+  darkMode: boolean
+  setDarkMode: (v: boolean) => void
+  onWorkWithUs: () => void
 }
 
 const links = [
-  { name: "Home", path: "/" },
-  { name: "Services", path: "#services" },
-  { name: "Portfolio", path: "#portfolio" },
-  { name: "Training Academy", path: "/academy" },
-  { name: "Testimonials", path: "#testimonials" },
-  { name: "About", path: "#about" },
-  { name: "Contact", path: "#contact" },
-  
-];
+  "Home",
+  "Services",
+  "Portfolio",
+  "Training Academy",
+  // "Testimonials",
+  "About",
+  // "Contact",
+]
 
-export default function Nav({ darkMode, setDarkMode }: Props) {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const location = useLocation();
-  const navigate = useNavigate();
+export default function Nav({ darkMode, setDarkMode, onWorkWithUs }: Props) {
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
+    const handler = () => setScrolled(window.scrollY > 30)
+    window.addEventListener("scroll", handler)
+    return () => window.removeEventListener("scroll", handler)
+  }, [])
 
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const isActive = (path: string) => {
-    if (path.startsWith("#")) {
-      return location.pathname === "/" && location.hash === path;
-    }
-
-    return location.pathname === path;
-  };
-
-  useEffect(() => {
-    if (location.pathname !== "/") return;
-
-    const sections = links
-      .filter((link) => link.path.startsWith("#"))
-      .map((link) => document.querySelector(link.path))
-      .filter((section): section is Element => section !== null);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            window.history.replaceState(
-              null,
-              "",
-              `${window.location.pathname}#${entry.target.id}`,
-            );
-          }
-        });
-      },
-      {
-        threshold: 0.5,
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, [location.pathname]);
-
-  const scrollToSection = (path: string) => {
-    const section = document.querySelector(path);
-
-    if (!section) return;
-
-    section.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
-  const handleNavigation = (path: string) => {
-    setMenuOpen(false);
-
-    if (path === "/") {
-      navigate("/");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-
-      return;
-    }
-
-    if (path.startsWith("#")) {
-      if (location.pathname !== "/") {
-        navigate(`/${path}`);
-
-        setTimeout(() => {
-          scrollToSection(path);
-        }, 400);
-
-        return;
-      }
-
-      scrollToSection(path);
-      return;
-    }
-
-    navigate(path);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  const textColor = darkMode ? "rgba(241,240,255,0.8)" : "rgba(13,13,43,0.8)"
+  const textHover = darkMode ? "#F1F0FF" : "#0D0D2B"
+  const logoColor = darkMode ? "#F1F0FF" : "#0D0D2B"
 
   return (
     <nav
-      className={`
-        fixed left-0 right-0 top-0 z-[100]
-        px-4
-        transition-all duration-300
-        sm:px-6
-
-        ${
-          scrolled
-            ? darkMode
-              ? "border-b border-white/[0.06] bg-[#07071A]/90 backdrop-blur-xl"
-              : "border-b border-[#0D0D2B]/[0.06] bg-[#F8F7FF]/90 backdrop-blur-xl"
-            : "bg-transparent"
-        }
-      `}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        padding: "0 24px",
+        transition: "all 0.4s ease",
+        background: scrolled
+          ? darkMode
+            ? "rgba(7,7,26,0.85)"
+            : "rgba(248,247,255,0.85)"
+          : "transparent",
+        backdropFilter: scrolled ? "blur(20px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
+        borderBottom: scrolled
+          ? darkMode
+            ? "1px solid rgba(255,255,255,0.06)"
+            : "1px solid rgba(109,40,217,0.1)"
+          : "1px solid transparent",
+      }}
     >
       <div
-        className="
-          mx-auto flex h-[72px]
-          max-w-[1280px]
-          items-center justify-between
-          gap-5
-        "
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          height: 72,
+        }}
       >
         {/* Logo */}
-
-        <Link
-          to="/"
-          onClick={() => {
-            setMenuOpen(false);
-
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            });
+        <a
+          href="#"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            textDecoration: "none",
           }}
-          className="
-            flex shrink-0
-            items-center gap-3
-            no-underline
-          "
         >
           <div
-            className="
-              h-[38px] w-[38px]
-              rounded-xl
-              bg-gradient-to-br
-              from-[#6D28D9]
-              to-[#3B82F6]
-            "
-          />
-
-          <span
-            className={`
-              text-lg font-extrabold
-              ${darkMode ? "text-[#F1F0FF]" : "text-[#0D0D2B]"}
-            `}
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 10,
+              background: "linear-gradient(135deg, #6D28D9, #3B82F6)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: "0 4px 16px rgba(109,40,217,0.35)",
+            }}
           >
-            MARVEL
-
-            <span className="text-[#8B5CF6]">-Tech</span>
-          </span>
-        </Link>
-
-        {/* Desktop links */}
-
-        <div className="hidden items-center gap-1 xl:flex">
-          {links.map((link) => (
-            <button
-              key={link.name}
-              type="button"
-              onClick={() => handleNavigation(link.path)}
-              className={`
-                whitespace-nowrap
-                border-none bg-transparent
-                px-3 py-2
-                text-sm no-underline
-                transition-all duration-300
-
-                ${
-                  isActive(link.path)
-                    ? "font-bold text-[#8B5CF6]"
-                    : darkMode
-                      ? "text-white/80"
-                      : "text-[#0D0D2B]/80"
-                }
-
-                hover:text-[#8B5CF6]
-              `}
+            <span
+              style={{
+                color: "#fff",
+                fontFamily: "var(--font-display)",
+                fontWeight: 800,
+                fontSize: 16,
+                letterSpacing: "-0.5px",
+              }}
             >
-              {link.name}
-            </button>
+              M
+            </span>
+          </div>
+          <span
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+              fontSize: 17,
+              color: logoColor,
+              letterSpacing: "-0.3px",
+            }}
+          >
+            MARVEL<span style={{ color: "#8B5CF6" }}>-Tech</span>
+          </span>
+        </a>
+
+        {/* Desktop Links */}
+        <div
+          style={{ display: "flex", alignItems: "center", gap: 6 }}
+          className="hidden-mobile"
+        >
+          {links.map((link) => (
+            <a
+              key={link}
+              href={`#${link.toLowerCase().replace(" ", "-")}`}
+              style={{
+                padding: "8px 14px",
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 500,
+                color: textColor,
+                textDecoration: "none",
+                transition: "all 0.2s",
+                fontFamily: "var(--font-body)",
+              }}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLAnchorElement).style.color = textHover
+                ;(e.currentTarget as HTMLAnchorElement).style.background =
+                  darkMode ? "rgba(255,255,255,0.06)" : "rgba(109,40,217,0.06)"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLAnchorElement).style.color = textColor
+                ;(e.currentTarget as HTMLAnchorElement).style.background =
+                  "transparent"
+              }}
+            >
+              {link}
+            </a>
           ))}
         </div>
 
-        {/* Actions */}
-
-        <div className="flex shrink-0 items-center gap-3">
+        {/* Right side */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          {/* Dark mode toggle */}
           <button
-            type="button"
             onClick={() => setDarkMode(!darkMode)}
-            aria-label={
-              darkMode ? "Switch to light mode" : "Switch to dark mode"
-            }
-            className={`
-              flex h-[38px] w-[38px]
-              cursor-pointer items-center
-              justify-center rounded-xl border
-
-              ${
-                darkMode
-                  ? "border-white/10 bg-white/[0.06]"
-                  : "border-[#0D0D2B]/10 bg-[#0D0D2B]/[0.05]"
-              }
-            `}
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 10,
+              border: darkMode
+                ? "1px solid rgba(255,255,255,0.1)"
+                : "1px solid rgba(109,40,217,0.15)",
+              background: darkMode
+                ? "rgba(255,255,255,0.05)"
+                : "rgba(109,40,217,0.05)",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 16,
+              transition: "all 0.2s",
+            }}
           >
             {darkMode ? "☀️" : "🌙"}
           </button>
 
-          <Link
-            to="/work"
-            onClick={() => {
-              setMenuOpen(false);
-
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              });
-            }}
-            className="
-              hidden whitespace-nowrap
-              rounded-xl bg-[#8B5CF6]
-              px-5 py-2.5
-              text-sm font-semibold
-              text-white no-underline
-              transition-all duration-300
-              hover:-translate-y-0.5
-              hover:bg-[#7C3AED]
-              xl:block
-            "
+          {/* Auth buttons — desktop only */}
+          <div
+            className="nav-auth-btns"
+            style={{ display: "flex", alignItems: "center", gap: 8 }}
           >
-            Work With Us
-          </Link>
+            <Link
+              to="/login"
+              style={{
+                padding: "9px 18px",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 600,
+                fontFamily: "var(--font-body)",
+                textDecoration: "none",
+                border: darkMode
+                  ? "1px solid rgba(196,181,253,0.3)"
+                  : "1px solid rgba(109,40,217,0.2)",
+                color: darkMode ? "#C4B5FD" : "#6D28D9",
+                background: "transparent",
+                transition: "all 0.2s",
+                display: "inline-block",
+              }}
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/signup"
+              style={{
+                padding: "9px 18px",
+                borderRadius: 10,
+                fontSize: 13,
+                fontWeight: 700,
+                fontFamily: "var(--font-body)",
+                textDecoration: "none",
+                background: "linear-gradient(135deg, #6D28D9, #8B5CF6)",
+                color: "#fff",
+                border: "1px solid rgba(139,92,246,0.4)",
+                boxShadow: "0 4px 14px rgba(109,40,217,0.3)",
+                transition: "all 0.2s",
+                display: "inline-block",
+              }}
+            >
+              Get Started
+            </Link>
+          </div>
 
           <button
-            type="button"
-            onClick={() => setMenuOpen((current) => !current)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className={`
-              flex h-[38px] w-[38px]
-              cursor-pointer items-center
-              justify-center rounded-xl border
-              text-xl
-              xl:hidden
-
-              ${
-                darkMode
-                  ? "border-white/10 bg-white/[0.06] text-white"
-                  : "border-[#0D0D2B]/10 bg-[#0D0D2B]/[0.05] text-[#0D0D2B]"
-              }
-            `}
+            className="btn-primary"
+            style={{ padding: "10px 22px", fontSize: 14 }}
+            onClick={onWorkWithUs}
           >
-            {menuOpen ? "×" : "☰"}
+            Work With Us
+          </button>
+
+          {/* Hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="show-mobile"
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 10,
+              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(255,255,255,0.05)",
+              cursor: "pointer",
+              display: "none",
+              alignItems: "center",
+              justifyContent: "center",
+              flexDirection: "column",
+              gap: 5,
+            }}
+          >
+            <span
+              style={{
+                width: 18,
+                height: 2,
+                background: darkMode ? "#F1F0FF" : "#0D0D2B",
+                borderRadius: 1,
+                transition: "all 0.3s",
+              }}
+            />
+            <span
+              style={{
+                width: 18,
+                height: 2,
+                background: darkMode ? "#F1F0FF" : "#0D0D2B",
+                borderRadius: 1,
+                transition: "all 0.3s",
+              }}
+            />
+            <span
+              style={{
+                width: 18,
+                height: 2,
+                background: darkMode ? "#F1F0FF" : "#0D0D2B",
+                borderRadius: 1,
+                transition: "all 0.3s",
+              }}
+            />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-
+      {/* Mobile Menu */}
       {menuOpen && (
         <div
-          className={`
-            absolute left-0 right-0 top-[72px]
-            border-t px-4 py-5
-            shadow-xl backdrop-blur-xl
-            sm:px-6
-            xl:hidden
-
-            ${
-              darkMode
-                ? "border-white/[0.06] bg-[#07071A]/95"
-                : "border-[#0D0D2B]/[0.06] bg-[#F8F7FF]/95"
-            }
-          `}
+          style={{
+            position: "absolute",
+            top: "100%",
+            left: 0,
+            right: 0,
+            background: darkMode
+              ? "rgba(7,7,26,0.95)"
+              : "rgba(248,247,255,0.97)",
+            backdropFilter: "blur(20px)",
+            borderBottom: darkMode
+              ? "1px solid rgba(255,255,255,0.08)"
+              : "1px solid rgba(109,40,217,0.1)",
+            padding: "16px 24px 24px",
+          }}
         >
-          <div className="mx-auto max-w-[1280px]">
-            {links.map((link) => (
-              <button
-                key={link.name}
-                type="button"
-                onClick={() => handleNavigation(link.path)}
-                className={`
-                  block w-full
-                  border-x-0 border-t-0
-                  border-b border-gray-500/20
-                  bg-transparent py-3.5
-                  text-left no-underline
-                  transition-all
-
-                  ${
-                    isActive(link.path)
-                      ? "font-bold text-[#8B5CF6]"
-                      : darkMode
-                        ? "text-[#F1F0FF]"
-                        : "text-[#0D0D2B]"
-                  }
-
-                  hover:text-[#8B5CF6]
-                `}
-              >
-                {link.name}
-              </button>
-            ))}
-
-            <Link
-              to="/work"
-              onClick={() => {
-                setMenuOpen(false);
-
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                });
+          {links.map((link) => (
+            <a
+              key={link}
+              href={`#${link.toLowerCase().replace(" ", "-")}`}
+              onClick={() => setMenuOpen(false)}
+              style={{
+                display: "block",
+                padding: "12px 0",
+                borderBottom: darkMode
+                  ? "1px solid rgba(255,255,255,0.05)"
+                  : "1px solid rgba(109,40,217,0.06)",
+                color: textColor,
+                textDecoration: "none",
+                fontWeight: 500,
+                fontSize: 15,
+                fontFamily: "var(--font-body)",
               }}
-              className="
-                mt-5 flex w-full
-                items-center justify-center
-                rounded-xl bg-[#8B5CF6]
-                px-5 py-3.5
-                text-sm font-semibold
-                text-white no-underline
-              "
             >
-              Work With Us
+              {link}
+            </a>
+          ))}
+          {/* Mobile auth buttons */}
+          <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
+              style={{
+                flex: 1,
+                padding: "12px",
+                borderRadius: 10,
+                fontSize: 14,
+                fontWeight: 600,
+                fontFamily: "var(--font-body)",
+                textDecoration: "none",
+                border: darkMode
+                  ? "1px solid rgba(196,181,253,0.3)"
+                  : "1px solid rgba(109,40,217,0.2)",
+                color: darkMode ? "#C4B5FD" : "#6D28D9",
+                background: "transparent",
+                textAlign: "center",
+                display: "block",
+              }}
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/signup"
+              onClick={() => setMenuOpen(false)}
+              style={{
+                flex: 1,
+                padding: "12px",
+                borderRadius: 10,
+                fontSize: 14,
+                fontWeight: 700,
+                fontFamily: "var(--font-body)",
+                textDecoration: "none",
+                background: "linear-gradient(135deg, #6D28D9, #8B5CF6)",
+                color: "#fff",
+                textAlign: "center",
+                display: "block",
+              }}
+            >
+              Get Started
             </Link>
           </div>
         </div>
       )}
+
+      <style>{`
+        @media (max-width: 900px) {
+          .hidden-mobile { display: none !important; }
+          .show-mobile { display: flex !important; }
+          .nav-auth-btns { display: none !important; }
+        }
+      `}</style>
     </nav>
-  );
+  )
 }

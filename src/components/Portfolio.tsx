@@ -5,6 +5,8 @@ import hopeImg from "../assets/hope-you-know.jpg"
 import zionImg from "../assets/Zion.jpg"
 import energyImg from "../assets/fresh-energy.jpg"
 import defenseImg from "../assets/IT-Defense.jpg"
+import { Link } from "react-router-dom";
+
 
 interface Props { 
   darkMode:boolean 
@@ -321,11 +323,13 @@ project.tags.map(tag=>(
 
 <div className="cta-wrapper">
 
-<button className="btn-secondary">
 
-View All Projects →
-
-</button>
+<Link 
+  to="/projects"
+  className="btn-secondary"
+>
+  View All Projects →
+</Link>
 
 </div>
 
