@@ -54,7 +54,7 @@ function MainSite({
       <main>
         <Hero
           darkMode={darkMode}
-          onWorkWithUs={() => setPage("work-with-us")}
+          // onWorkWithUs={() => setPage("work-with-us")}
         />
         <Stats darkMode={darkMode} />
         <Services darkMode={darkMode} />
