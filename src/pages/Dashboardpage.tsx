@@ -2,12 +2,12 @@ import { useState } from "react"
 import { Navigate } from "react-router-dom"
 import { Menu, Sun, Moon, Bell, Search } from "lucide-react"
 import { useAuth } from "../context/AuthContext"
-import Sidebar from "../components/dashboard/Sidebar"
-import DashboardHome from "../components/dashboard/DashboardHome"
-import CourseCard from "../components/dashboard/CourseCard"
-import ProjectCard from "../components/dashboard/ProjectCard"
-import CertificateCard from "../components/dashboard/CertificateCard"
-import Profile from "../components/dashboard/Profile"
+import Sidebar from "../components/Dashboard/Sidebar"
+import DashboardHome from "../components/Dashboard/DashboardHome"
+import CourseCard from "../components/Dashboard/CourseCard"
+import ProjectCard from "../components/Dashboard/ProjectCard"
+import CertificateCard from "../components/Dashboard/CertificateCard"
+import Profile from "../components/Dashboard/Profile"
 
 interface Props {
   darkMode: boolean
