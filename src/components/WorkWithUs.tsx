@@ -368,9 +368,10 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", paddingTop: 80 }}>
+    <div className="work-with-us-page" style={{ minHeight: "100vh", paddingTop: 80 }}>
       {/* ── Back button ─────────────────────────────────────────────────── */}
       <div
+        className="wwu-back-wrapper"
         style={{
           position: "fixed",
           top: 24,
@@ -379,6 +380,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
         }}
       >
         <button
+          className="wwu-back-button"
           onClick={onBack}
           style={{
             display: "flex",
@@ -417,6 +419,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           HERO
       ══════════════════════════════════════════════════════════════════ */}
       <section
+        className="wwu-hero-section"
         style={{
           minHeight: "92vh",
           display: "flex",
@@ -487,11 +490,11 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
             }}
           >
             {/* Left: Copy */}
-            <div>
+            <div className="wwu-hero-copy">
               <SectionLabel>Careers & Collaboration</SectionLabel>
 
               <h1
-                className="font-display"
+                className="font-display wwu-hero-title"
                 style={{
                   fontSize: "clamp(40px, 5vw, 72px)",
                   fontWeight: 800,
@@ -509,6 +512,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
               </h1>
 
               <p
+                className="wwu-hero-description"
                 style={{
                   fontSize: 17,
                   lineHeight: 1.75,
@@ -522,7 +526,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
                 with us, or grow with our team — we would love to hear from you.
               </p>
 
-              <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+              <div className="wwu-hero-actions" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                 <button
                   className="btn-primary"
                   onClick={scrollToForm}
@@ -544,6 +548,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
 
               {/* Stats row */}
               <div
+                className="wwu-hero-stats"
                 style={{
                   marginTop: 52,
                   display: "flex",
@@ -556,7 +561,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
                   { v: "40+", l: "Active Projects" },
                   { v: "12", l: "Countries" },
                 ].map((s) => (
-                  <div key={s.l}>
+                  <div key={s.l} className="wwu-hero-stat">
                     <div
                       className="font-display gradient-text"
                       style={{
@@ -581,6 +586,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
 
             {/* Right: Collaboration illustration */}
             <div
+              className="wwu-hero-visual"
               style={{
                 position: "relative",
                 height: 520,
@@ -788,6 +794,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           WHY WORK WITH US
       ══════════════════════════════════════════════════════════════════ */}
       <section
+        className="wwu-section wwu-reasons-section"
         style={{
           padding: "100px 24px",
           position: "relative",
@@ -804,7 +811,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           }}
         />
         <div style={{ maxWidth: 1280, margin: "0 auto", position: "relative" }}>
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
+          <div className="wwu-section-header" style={{ textAlign: "center", marginBottom: 64 }}>
             <SectionLabel>Why Join Us</SectionLabel>
             <h2
               className="font-display"
@@ -832,6 +839,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           </div>
 
           <div
+            className="wwu-reasons-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
@@ -841,7 +849,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
             {reasons.map((r) => (
               <div
                 key={r.title}
-                className="glass card-hover"
+                className="glass card-hover wwu-reason-card"
                 style={{
                   padding: "34px 28px",
                   borderRadius: 22,
@@ -910,9 +918,9 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
       {/* ══════════════════════════════════════════════════════════════════
           SKILLS WE'RE LOOKING FOR
       ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ padding: "100px 24px" }}>
+      <section className="wwu-section wwu-skills-section" style={{ padding: "100px 24px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
+          <div className="wwu-section-header" style={{ textAlign: "center", marginBottom: 56 }}>
             <SectionLabel>Open Roles</SectionLabel>
             <h2
               className="font-display"
@@ -942,6 +950,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
 
           {/* Category tabs */}
           <div
+            className="wwu-category-tabs"
             style={{
               display: "flex",
               gap: 10,
@@ -955,6 +964,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
               const catColor = skills[(cat as keyof typeof skills)].color
               return (
                 <button
+                  className="wwu-category-button"
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
                   style={{
@@ -993,6 +1003,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
 
           {/* Role cards */}
           <div
+            className="wwu-roles-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
@@ -1007,6 +1018,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
                 return (
                   <div
                     key={role}
+                    className="wwu-role-card"
                     onMouseEnter={() => setHoveredRole(role)}
                     onMouseLeave={() => setHoveredRole(null)}
                     onClick={scrollToForm}
@@ -1086,7 +1098,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
       {/* ══════════════════════════════════════════════════════════════════
           APPLICATION PROCESS
       ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ padding: "100px 24px", position: "relative" }}>
+      <section className="wwu-section wwu-process-section" style={{ padding: "100px 24px", position: "relative" }}>
         <div
           style={{
             position: "absolute",
@@ -1099,7 +1111,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           }}
         />
         <div style={{ maxWidth: 1000, margin: "0 auto", position: "relative" }}>
-          <div style={{ textAlign: "center", marginBottom: 72 }}>
+          <div className="wwu-section-header" style={{ textAlign: "center", marginBottom: 72 }}>
             <SectionLabel>How It Works</SectionLabel>
             <h2
               className="font-display"
@@ -1141,7 +1153,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
             {steps.map((step, i) => (
               <div
                 key={step.num}
-                className="glass card-hover"
+                className="glass card-hover wwu-step-card"
                 style={{
                   padding: "36px 28px",
                   borderRadius: 22,
@@ -1220,10 +1232,11 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
       {/* ══════════════════════════════════════════════════════════════════
           APPLICATION FORM + PARTNER TAB
       ══════════════════════════════════════════════════════════════════ */}
-      <section ref={formRef} id="apply" style={{ padding: "100px 24px 120px" }}>
+      <section ref={formRef} id="apply" className="wwu-form-section" style={{ padding: "100px 24px 120px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           {/* Tab switcher */}
           <div
+            className="wwu-tab-switcher"
             style={{
               display: "flex",
               gap: 0,
@@ -1241,6 +1254,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
           >
             {(["apply", "partner"] as const).map((tab) => (
               <button
+                className="wwu-tab-button"
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 style={{
@@ -1349,7 +1363,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
               ) : (
                 <form onSubmit={handleSubmit}>
                   <div
-                    className="glass"
+                    className="glass wwu-form-card"
                     style={{
                       padding: "40px",
                       borderRadius: 24,
@@ -1533,6 +1547,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
                         Upload CV or Portfolio
                       </label>
                       <label
+                        className="wwu-upload-area"
                         style={{
                           display: "flex",
                           flexDirection: "column",
@@ -1628,6 +1643,7 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
                     {/* Submit */}
                     <button
                       type="submit"
+                      className="wwu-submit-button"
                       style={{
                         width: "100%",
                         padding: "18px",
@@ -1697,30 +1713,112 @@ export default function WorkWithUs({ darkMode, onBack }: Props) {
       </section>
 
       <style>{`
-        .wwu-hero-grid {
-          @media (max-width: 900px) {
-            grid-template-columns: 1fr !important;
-          }
+        .work-with-us-page, .work-with-us-page * { box-sizing: border-box; }
+        .work-with-us-page { width: 100%; overflow-x: hidden; }
+        .wwu-reasons-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .wwu-roles-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+        .wwu-category-tabs { scrollbar-width: none; }
+        .wwu-category-tabs::-webkit-scrollbar { display: none; }
+        .wwu-tab-button { white-space: nowrap; }
+        .form-row, .form-row > *, .wwu-role-card, .wwu-reason-card, .wwu-step-card { min-width: 0; }
+        .wwu-upload-area { min-width: 0; overflow: hidden; }
+        .wwu-upload-area span { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+        input, select, textarea, button { max-width: 100%; }
+
+        @media (max-width: 1100px) {
+          .wwu-hero-grid { gap: 44px !important; }
+          .wwu-reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .wwu-roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         }
-        .wwu-hero-grid > div:last-child {
-          @media (max-width: 900px) {
-            display: none;
-          }
+
+        @media (max-width: 900px) {
+          .work-with-us-page { padding-top: 70px !important; }
+          .wwu-back-wrapper { top: 14px !important; left: 16px !important; }
+          .wwu-back-button { padding: 9px 14px !important; font-size: 12px !important; border-radius: 10px !important; }
+          .wwu-hero-section { min-height: auto !important; padding: 72px 22px 68px !important; }
+          .wwu-hero-grid { grid-template-columns: 1fr !important; gap: 34px !important; }
+          .wwu-hero-copy { max-width: 680px; margin: 0 auto; text-align: center; }
+          .wwu-hero-title { font-size: clamp(40px, 8vw, 58px) !important; letter-spacing: -1.5px !important; margin-bottom: 20px !important; }
+          .wwu-hero-description { max-width: 580px !important; margin-left: auto !important; margin-right: auto !important; font-size: 15.5px !important; }
+          .wwu-hero-actions, .wwu-hero-stats { justify-content: center; }
+          .wwu-hero-stats { margin-top: 42px !important; gap: 42px !important; }
+          .wwu-hero-visual { display: none !important; }
+          .wwu-section { padding: 78px 22px !important; }
+          .wwu-form-section { padding: 78px 22px 90px !important; }
+          .wwu-form-card { padding: 30px !important; }
         }
-        .steps-grid {
-          @media (max-width: 700px) {
-            grid-template-columns: 1fr !important;
-          }
+
+        @media (max-width: 700px) {
+          .wwu-hero-section { padding: 62px 18px 58px !important; }
+          .wwu-section, .wwu-form-section { padding-left: 18px !important; padding-right: 18px !important; }
+          .wwu-section-header { margin-bottom: 42px !important; }
+          .wwu-section-header h2 { font-size: clamp(29px, 8vw, 38px) !important; letter-spacing: -1px !important; }
+          .wwu-section-header p { max-width: 360px !important; font-size: 14px !important; line-height: 1.62 !important; }
+          .wwu-reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+          .wwu-reason-card { padding: 22px 18px !important; border-radius: 17px !important; }
+          .wwu-reason-card h3 { font-size: 16px !important; margin-bottom: 8px !important; }
+          .wwu-reason-card p { font-size: 12.5px !important; line-height: 1.58 !important; }
+          .wwu-category-tabs { justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 28px !important; overscroll-behavior-inline: contain; }
+          .wwu-category-button { flex-shrink: 0; padding: 9px 15px !important; font-size: 12.5px !important; }
+          .wwu-roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; }
+          .wwu-role-card { padding: 16px 14px !important; border-radius: 14px !important; }
+          .steps-grid { grid-template-columns: 1fr !important; gap: 13px !important; }
+          .steps-connector { display: none !important; }
+          .wwu-step-card { padding: 22px 18px !important; border-radius: 17px !important; }
+          .wwu-tab-switcher { width: 100% !important; margin-bottom: 36px !important; }
+          .wwu-tab-button { flex: 1; padding: 11px 14px !important; font-size: 13px !important; }
+          .form-row { grid-template-columns: 1fr !important; gap: 18px !important; }
+          .wwu-form-card { padding: 24px !important; gap: 20px !important; border-radius: 18px !important; }
         }
-        .steps-connector {
-          @media (max-width: 700px) {
-            display: none;
-          }
+
+        @media (max-width: 520px) {
+          .work-with-us-page { padding-top: 62px !important; }
+          .wwu-back-wrapper { top: 11px !important; left: 12px !important; }
+          .wwu-back-button { padding: 8px 11px !important; font-size: 11.5px !important; }
+          .wwu-hero-section { padding: 54px 15px 50px !important; }
+          .wwu-hero-copy { text-align: left; }
+          .wwu-hero-title { font-size: clamp(36px, 12vw, 47px) !important; line-height: 1.03 !important; letter-spacing: -1.4px !important; margin-bottom: 18px !important; }
+          .wwu-hero-description { margin-left: 0 !important; margin-right: 0 !important; font-size: 14px !important; line-height: 1.62 !important; }
+          .wwu-hero-actions { display: grid !important; grid-template-columns: 1fr; width: 100%; gap: 10px !important; }
+          .wwu-hero-actions button { width: 100%; min-height: 48px; padding: 12px 15px !important; font-size: 13.5px !important; }
+          .wwu-hero-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 8px !important; margin-top: 32px !important; }
+          .wwu-hero-stat { min-width: 0; padding: 12px 7px; text-align: center; border-radius: 12px; background: ${darkMode ? 'rgba(255,255,255,0.035)' : 'rgba(109,40,217,0.04)'}; border: 1px solid ${darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(109,40,217,0.08)'}; }
+          .wwu-hero-stat > div:first-child { font-size: 22px !important; }
+          .wwu-hero-stat > div:last-child { font-size: 10px !important; line-height: 1.3 !important; }
+          .wwu-section { padding: 58px 15px !important; }
+          .wwu-form-section { padding: 58px 15px 70px !important; }
+          .wwu-section-header { margin-bottom: 32px !important; }
+          .wwu-section-header h2 { font-size: 29px !important; }
+          .wwu-section-header p { font-size: 13.5px !important; }
+          .wwu-reasons-grid { grid-template-columns: 1fr !important; gap: 11px !important; }
+          .wwu-reason-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 13px; text-align: left !important; padding: 16px !important; border-radius: 15px !important; }
+          .wwu-reason-card > div:nth-of-type(2) { width: 44px !important; height: 44px !important; margin: 0 !important; border-radius: 12px !important; font-size: 19px !important; grid-row: 1 / 3; }
+          .wwu-reason-card h3 { margin: 1px 0 5px !important; font-size: 14.5px !important; }
+          .wwu-reason-card p { margin: 0 !important; font-size: 12px !important; line-height: 1.52 !important; }
+          .wwu-roles-grid { gap: 9px !important; }
+          .wwu-role-card { padding: 13px 11px !important; gap: 8px !important; }
+          .wwu-role-card > div:first-child { width: 32px !important; height: 32px !important; }
+          .wwu-role-card .font-display { font-size: 12.5px !important; }
+          .wwu-process-section .wwu-section-header { margin-bottom: 28px !important; }
+          .wwu-step-card { display: grid !important; grid-template-columns: 48px 1fr; column-gap: 13px; text-align: left !important; padding: 16px !important; }
+          .wwu-step-card > div:first-of-type { width: 48px !important; height: 48px !important; margin: 0 !important; grid-row: 1 / 4; }
+          .wwu-step-card > div:nth-of-type(2) { display: none !important; }
+          .wwu-step-card h3 { margin: 0 0 4px !important; font-size: 15px !important; }
+          .wwu-step-card p { margin: 0 !important; font-size: 12px !important; line-height: 1.5 !important; }
+          .wwu-tab-switcher { padding: 4px !important; border-radius: 13px !important; }
+          .wwu-tab-button { padding: 10px 8px !important; font-size: 11.5px !important; }
+          .wwu-form-card { padding: 18px 14px !important; gap: 18px !important; border-radius: 16px !important; }
+          .wwu-form-card input, .wwu-form-card select, .wwu-form-card textarea { font-size: 16px !important; }
+          .wwu-upload-area { padding: 20px 12px !important; }
+          .wwu-submit-button { padding: 15px !important; font-size: 14px !important; }
         }
-        .form-row {
-          @media (max-width: 600px) {
-            grid-template-columns: 1fr !important;
-          }
+
+        @media (max-width: 360px) {
+          .wwu-hero-title { font-size: 33px !important; }
+          .wwu-hero-stats { grid-template-columns: 1fr !important; }
+          .wwu-hero-stat { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; text-align: left; }
+          .wwu-roles-grid { grid-template-columns: 1fr !important; }
+          .wwu-tab-switcher { flex-direction: column; }
         }
       `}</style>
     </div>
