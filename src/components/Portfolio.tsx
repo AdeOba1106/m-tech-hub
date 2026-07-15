@@ -2,7 +2,7 @@ import { useState } from 'react'
 import havilahImg from "../assets/havilah-food-store.jpg"
 import bobbyImg from "../assets/bobby-techhub.jpg"
 import hopeImg from "../assets/hope-you-know.jpg"
-import zionImg from "../assets/Zion.jpg"
+import zionImg from "../assets/zion.jpg"
 import energyImg from "../assets/fresh-energy.jpg"
 import defenseImg from "../assets/IT-Defense.jpg"
 import { Link } from "react-router-dom";
