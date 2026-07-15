@@ -15,6 +15,8 @@ import WorkWithUs from "./components/WorkWithUs"
 import LoginPage from "./pages/LoginPage"
 import SignupPage from "./pages/SignupPage"
 import DashboardPage from "./pages/Dashboardpage"
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
 
 
 function MainSite({
@@ -54,7 +56,7 @@ function MainSite({
       <main>
         <Hero
           darkMode={darkMode}
-          // onWorkWithUs={() => setPage("work-with-us")}
+        // onWorkWithUs={() => setPage("work-with-us")}
         />
         <Stats darkMode={darkMode} />
         <Services darkMode={darkMode} />
@@ -84,7 +86,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          
+
           <Route
             path="/"
             element={<MainSite darkMode={darkMode} setDarkMode={setDarkMode} />}
@@ -98,7 +100,17 @@ export default function App() {
             }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
-       
+
+          <Route
+            path="/projects"
+            element={<Projects darkMode={darkMode} />}
+          />
+
+          <Route
+            path="/projects/:slug"
+            element={<ProjectDetails darkMode={darkMode} />}
+          />
+
         </Routes>
 
       </BrowserRouter>
